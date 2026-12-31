@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>from ibett to sadad — New Year 2027</title>
+  <style>
+    :root {
+      --bg: #fff2f7;
+      --card: #ffffff;
+      --pink-soft: #ffd4e5;
+      --pink: #ff79a8;
+      --pink-deep: #d63670;
+      --ink: #361524;
+      --muted: #7a495f;
+      --shadow: 0 18px 44px rgba(214, 54, 112, 0.16);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: ui-rounded, "Hiragino Maru Gothic ProN", Quicksand, system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, #ffe5f0 0%, transparent 45%),
+        radial-gradient(circle at 88% 18%, #ffcee2 0%, transparent 42%),
+        var(--bg);
+      color: var(--ink);
+      display: flex;
+      justify-content: center;
+      padding: 22px 14px 60px;
+      overflow-x: hidden;
+    }
+
+    .app { width: 100%; max-width: 440px; position: relative; z-index: 2; }
+    .center { text-align: center; }
+
+    .top-tag {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      color: var(--pink-deep);
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--pink-soft);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 { margin: 2px 0 6px; font-size: 28px; line-height: 1.15; }
+    .sub { margin: 0 0 18px; font-size: 14px; color: var(--muted); }
+
+    .envelope-wrap {
+      background: var(--card);
+      border: 2px solid var(--pink-soft);
+      border-radius: 26px;
+      padding: 24px 18px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.22s ease;
+      user-select: none;
+    }
+
+    .envelope-wrap:hover { transform: translateY(-3px); }
+    .envelope-wrap:active { transform: scale(0.98); }
+
+    .seal {
+      width: 76px;
+      height: 76px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff99be, #df457d);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 32px;
+      box-shadow: 0 10px 24px rgba(223, 69, 125, 0.34);
+      animation: pulse 2.2s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 11px 16px;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:active { transform: scale(0.96); }
+    .btn-primary { background: linear-gradient(135deg, var(--pink), var(--pink-deep)); color: #fff; }
+    .btn-soft { background: #ffe2ee; color: var(--pink-deep); }
+
+    .letter {
+      display: none;
+      margin-top: 14px;
+      background: var(--card);
+      border: 2px solid var(--pink-soft);
+      border-radius: 26px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      animation: popIn 0.45s cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+
+    .letter.open { display: block; }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .music-card {
+      background: #fff5f9;
+      border: 1.5px solid var(--pink-soft);
+      border-radius: 18px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .music-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .music-title { font-size: 13.5px; font-weight: 800; }
+    .music-sub { font-size: 11.5px; color: var(--muted); }
+
+    .photo-stage {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      background: #ffe8f1;
+      border: 3px solid #ffd0e2;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+
+    .photo-stage img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .photo-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .thumbs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 14px; }
+
+    .thumbs img {
+      width: 48px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 10px;
+      flex: 0 0 auto;
+      opacity: 0.6;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+
+    .thumbs img.active { opacity: 1; border-color: var(--pink-deep); transform: translateY(-2px); }
+
+    .message {
+      white-space: pre-line;
+      font-size: 14.5px;
+      line-height: 1.72;
+      background: #fff7fa;
+      border-radius: 18px;
+      padding: 16px;
+      border: 1px dashed #ff9ec2;
+    }
+
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+
+    .status-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: #ffe9f2;
+      color: var(--pink-deep);
+      font-size: 13.5px;
+      font-weight: 700;
+      text-align: center;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .shake { animation: shake 0.4s ease; }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    .spark {
+      position: fixed;
+      pointer-events: none;
+      font-size: 20px;
+      z-index: 99;
+      animation: fly 950ms ease-out forwards;
+    }
+
+    @keyframes fly {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.7); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.35) rotate(25deg); }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <div class="center">
+      <div class="top-tag">from ibett to sadad</div>
+      <h1>Happy New Year 2027 🎀</h1>
+      <p class="sub">Klik amplopnya buat buka surat &amp; foto kita</p>
+    </div>
+
+    <section class="envelope-wrap" id="envelope" role="button" tabindex="0">
+      <div class="seal">💌</div>
+      <div style="font-weight: 700; margin-bottom: 10px;">Tap untuk membuka</div>
+      <button type="button" class="btn btn-primary">Buka Surat</button>
+    </section>
+
+    <section class="letter" id="letter">
+      <div class="music-card">
+        <div class="music-top">
+          <div>
+            <div class="music-title">🎵 Separuh Aku — NOAH</div>
+            <div class="music-sub" id="musicStatus">Siap diputar</div>
+          </div>
+          <button type="button" class="btn btn-soft" id="bgmBtn">Play BGM</button>
+        </div>
+        <audio id="bgmAudio" src="noah-separuh-aku-lirik-video-128-ytshorts.savetube.me.mp3" loop preload="none"></audio>
+      </div>
+
+      <div class="photo-stage" id="photoStage">
+        <img id="mainPhoto" src="1000344401.webp" alt="Foto ibet dan sadad" />
+      </div>
+
+      <div class="photo-bar">
+        <button type="button" class="btn btn-soft" id="prevPhoto">← Prev</button>
+        <span id="photoCounter" style="font-size: 13px; font-weight: 700; color: var(--muted);">1 / 10</span>
+        <button type="button" class="btn btn-soft" id="nextPhoto">Next →</button>
+      </div>
+
+      <div class="thumbs" id="thumbs"></div>
+
+      <div class="message">Hi Sadad, selamat tahun baru yaa! semoga 2027 berjalan dengan lancar sesuai dengan harapanmu, semoga kamu juga dikelilingi orang² baik. semoga Tuhan selalu menyertai dan membantumu, dan semoga di 2027 kamu jadi pribadi yang lebih baik.
+Terima kasih udah hadir di hidup ibet, kasih ibet banyak pelajaran dan juga kenangan indah. Semoga kita bisa sama2 berproses sampai entah kapan yaa.
+Pesan untuk sadad, dikurangi ya ngerokoknya, sama gausahlah minum² nanti jadi kebiasaan jelek. kamu juga harus belajar buat ngerem (bukan maksud rem kendaraan loh ya).
+Nakal di masa muda boleh.. daripada nakal telat. tapi guna nya rem biar ga jadi kebiasaan sampe tua.
+Aku tau dad kamu sebenernya bijak dalam menyikapi hal apapun, tapi jangan sampe apa yg udah kamu renungin itu ga sesuai sm action mu waktu 'siang hari'. aku harap kamu tau maksudku.
+
+dah itu aja pesan ku, oiya kalo kamu suka sm cwe lain bilang aku loh ya, toh kita tau kt pacaran untuk putus, jadi jangan main belakang ya, awas aja✊🏻</div>
+
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="warnBtn">Peringatan Kecil ✊🏻</button>
+        <button type="button" class="btn btn-soft" id="copyBtn">Salin Link</button>
+      </div>
+
+      <div class="status-box" id="statusBox">Klik peringatan kalau mau cek janji ngerem 👀</div>
+    </section>
+  </main>
+
+  <script>
+    const photos = [
+      "1000344401.webp",
+      "1000343926.jpg",
+      "1000343719.jpg",
+      "1000333639.jpg",
+      "1000330520.jpg",
+      "1000330524.jpg",
+      "1000328369.jpg",
+      "1000328367.jpg",
+      "1000327985.jpg",
+      "1000327855.jpg"
+    ];
+
+    let currentIdx = 0;
+    let warnCount = 0;
+
+    const envelope = document.getElementById("envelope");
+    const letter = document.getElementById("letter");
+    const mainPhoto = document.getElementById("mainPhoto");
+    const photoCounter = document.getElementById("photoCounter");
+    const thumbs = document.getElementById("thumbs");
+    const statusBox = document.getElementById("statusBox");
+    const bgmAudio = document.getElementById("bgmAudio");
+    const bgmBtn = document.getElementById("bgmBtn");
+    const musicStatus = document.getElementById("musicStatus");
+
+    function spawnSparks(x, y, symbols = ["💗", "✨", "🎀", "🌸"]) {
+      for (let i = 0; i < 14; i++) {
+        const el = document.createElement("span");
+        el.className = "spark";
+        el.textContent = symbols[i % symbols.length];
+        const angle = (Math.PI * 2 * i) / 14 + (Math.random() * 0.4);
+        const dist = 55 + Math.random() * 90;
+        el.style.left = x + "px";
+        el.style.top = y + "px";
+        el.style.setProperty("--dx", Math.cos(angle) * dist + "px");
+        el.style.setProperty("--dy", Math.sin(angle) * dist + "px");
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 980);
+      }
+    }
+
+    function renderThumbs() {
+      thumbs.innerHTML = "";
+      photos.forEach((src, i) => {
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = `Foto ${i + 1}`;
+        if (i === currentIdx) img.classList.add("active");
+        img.addEventListener("click", (e) => {
+          setPhoto(i);
+          spawnSparks(e.clientX, e.clientY, ["✨", "💕"]);
+        });
+        thumbs.appendChild(img);
+      });
+    }
+
+    function setPhoto(idx) {
+      currentIdx = (idx + photos.length) % photos.length;
+      mainPhoto.src = photos[currentIdx];
+      photoCounter.textContent = `${currentIdx + 1} / ${photos.length}`;
+      renderThumbs();
+    }
+
+    async function toggleBgm() {
+      if (bgmAudio.paused) {
+        try {
+          await bgmAudio.play();
+          bgmBtn.textContent = "Pause BGM";
+          musicStatus.textContent = "Sedang diputar...";
+        } catch {
+          musicStatus.textContent = "Pastikan file MP3 ada di folder yang sama.";
+        }
+      } else {
+        bgmAudio.pause();
+        bgmBtn.textContent = "Play BGM";
+        musicStatus.textContent = "Dijeda";
+      }
+    }
+
+    envelope.addEventListener("click", (e) => {
+      envelope.style.display = "none";
+      letter.classList.add("open");
+      renderThumbs();
+      spawnSparks(e.clientX || innerWidth / 2, e.clientY || innerHeight / 3);
+      bgmAudio.play().then(() => {
+        bgmBtn.textContent = "Pause BGM";
+        musicStatus.textContent = "Sedang diputar...";
+      }).catch(() => {});
+    });
+
+    bgmBtn.addEventListener("click", toggleBgm);
+    document.getElementById("prevPhoto").addEventListener("click", () => setPhoto(currentIdx - 1));
+    document.getElementById("nextPhoto").addEventListener("click", () => setPhoto(currentIdx + 1));
+    document.getElementById("photoStage").addEventListener("click", (e) => {
+      spawnSparks(e.clientX, e.clientY, ["🩷", "✨", "💘"]);
+    });
+
+    document.getElementById("warnBtn").addEventListener("click", (e) => {
+      warnCount += 1;
+      statusBox.classList.remove("shake");
+      void statusBox.offsetWidth;
+      statusBox.classList.add("shake");
+      const lines = [
+        "✊🏻 Peringatan #1: Ngerokok dikurangin, minum distop, dan belajar ngerem!",
+        "✊🏻✊🏻 Peringatan #2: Action siang hari harus sesuai sama renungan ya dad.",
+        "✊🏻✊🏻✊🏻 Peringatan #3: Jangan main belakang. Awas aja."
+      ];
+      statusBox.textContent = lines[(warnCount - 1) % lines.length];
+      spawnSparks(e.clientX, e.clientY, ["✊🏻", "💥", "🩷"]);
+    });
+
+    document.getElementById("copyBtn").addEventListener("click", async (e) => {
+      try {
+        await navigator.clipboard.writeText(location.href);
+        statusBox.textContent = "Link tersalin! Tinggal kirim ke Sadad 💌";
+      } catch {
+        statusBox.textContent = "Salin manual dari address bar ya 💌";
+      }
+      spawnSparks(e.clientX, e.clientY, ["🔗", "✨"]);
+    });
+  </script>
+</body>
+</html>
